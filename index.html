@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HydroCalc · Calculateur hydraulique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ==========================================
+       LANDING PAGE (REFONTE)
+       ========================================== -->
+  <div id="landing-page">
+
+    <!-- HERO -->
+    <section class="landing-hero">
+
+      <!-- Badge pill -->
+      <div class="landing-badge">
+        💧 Outil pédagogique · Polytech Diamniadio · 2026
+      </div>
+
+      <!-- Logo + Titre -->
+      <div class="logo-wrap">
+        <span class="logo-icon">💧</span>
+        <h1>HydroCalc</h1>
+      </div>
+
+      <!-- Tagline avec texte gradient -->
+      <p class="landing-tagline">
+        Le calculateur hydraulique
+        <span class="landing-accent-text">de référence francophone</span>
+      </p>
+      <p class="landing-tagline" style="font-size:0.95rem; margin-top:0.5rem;">
+        Darcy-Weisbach · Manning-Strickler · Bernoulli · Pompes
+      </p>
+
+      <!-- CTA -->
+      <button class="cta" id="enterAppBtn">
+        Accéder au calculateur →
+      </button>
+
+      <!-- Stats -->
+      <div class="landing-stats">
+        <div class="stat-item">
+          <span class="stat-value">4</span>
+          <span class="stat-label">Modules</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">100%</span>
+          <span class="stat-label">Gratuit</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">PDF</span>
+          <span class="stat-label">Rapport</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value">AEP</span>
+          <span class="stat-label">Normes</span>
+        </div>
+      </div>
+
+      <!-- Wave de transition -->
+      <svg class="landing-wave" viewBox="0 0 1440 60"
+           xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,30 C480,60 960,0 1440,30 L1440,60 L0,60 Z" fill="#f8fafc"/>
+      </svg>
+
+    </section>
+
+    <!-- MODULES -->
+    <section class="landing-features">
+      <div class="features-title">Modules disponibles</div>
+      <div class="features-grid">
+
+        <!-- Darcy -->
+        <div class="feature-card" id="card-darcy">
+          <div class="icon-box">📐</div>
+          <h3>Darcy‑Weisbach</h3>
+          <p>Calcul des pertes de charge en conduite sous pression</p>
+          <ul class="card-features">
+            <li>Colebrook-White automatique (ε, ν)</li>
+            <li>Reynolds, régime, gradient J</li>
+            <li>Normes AEP (vitesse, pression)</li>
+          </ul>
+          <button class="card-btn" data-target="darcy">Ouvrir le module →</button>
+        </div>
+
+        <!-- Manning -->
+        <div class="feature-card" id="card-manning">
+          <div class="icon-box">🌊</div>
+          <h3>Manning‑Strickler</h3>
+          <p>Hauteur normale par dichotomie numérique</p>
+          <ul class="card-features">
+            <li>Section circulaire animée</li>
+            <li>Taux de remplissage h/D</li>
+            <li>Normes assainissement</li>
+          </ul>
+          <button class="card-btn" data-target="manning">Ouvrir le module →</button>
+        </div>
+
+        <!-- Bernoulli -->
+        <div class="feature-card" id="card-bernoulli">
+          <div class="icon-box">⚡</div>
+          <h3>Bernoulli</h3>
+          <p>Bilan énergétique entre deux points d'écoulement</p>
+          <ul class="card-features">
+            <li>Charges totales H₁ et H₂</li>
+            <li>Sens d'écoulement automatique</li>
+            <li>Pertes de charge ΔH</li>
+          </ul>
+          <button class="card-btn" data-target="bernoulli">Ouvrir le module →</button>
+        </div>
+
+        <!-- Pompes -->
+        <div class="feature-card" id="card-pompes">
+          <div class="icon-box">⚙️</div>
+          <h3>Pompes</h3>
+          <p>Puissance hydraulique, NPSH et HMT</p>
+          <ul class="card-features">
+            <li>Puissance hydraulique et absorbée</li>
+            <li>NPSH anti-cavitation</li>
+            <li>Hauteur manométrique totale</li>
+          </ul>
+          <button class="card-btn" data-target="pompes">Ouvrir le module →</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="landing-footer">
+      HydroCalc v1.1 · Projet académique · Mohamed ·
+      Polytech Diamniadio · Université Amadou Makhtar Mbow · 2026
+    </footer>
+
+  </div>
+
+  <!-- ==========================================
+       APPLICATION
+       ========================================== -->
+  <div id="app-page">
+    <header class="app-header">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v20M12 2l3 3M12 2L9 5M12 22l3-3M12 22l-3-3" />
+          <path d="M4 8h16M4 16h16" />
+        </svg>
+        HydroCalc
+        <span>v1.0</span>
+      </div>
+      <button class="btn-back" id="backBtn">← Accueil</button>
+    </header>
+
+    <div class="app-container">
+      <!-- Onglets (améliorés avec spans) -->
+      <nav class="tabs">
+        <button class="tab-btn active" data-section="darcy">
+          <svg viewBox="0 0 24 24" stroke="currentColor" fill="none"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          <span>Darcy</span>
+        </button>
+        <button class="tab-btn" data-section="manning">
+          <svg viewBox="0 0 24 24" stroke="currentColor" fill="none"><path d="M4 20l4-8 4 8 4-8 4 8"/></svg>
+          <span>Manning</span>
+        </button>
+        <button class="tab-btn" data-section="bernoulli">
+          <svg viewBox="0 0 24 24" stroke="currentColor" fill="none"><path d="M12 2v4M12 22v-4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M22 12h-4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          <span>Bernoulli</span>
+        </button>
+        <button class="tab-btn" data-section="pompes">
+          <svg viewBox="0 0 24 24" stroke="currentColor" fill="none"><path d="M6 20h12M12 4v16M4 12h16"/></svg>
+          <span>Pompes</span>
+        </button>
+        <button class="tab-btn" data-section="historique">
+          <svg viewBox="0 0 24 24" stroke="currentColor" fill="none"><path d="M12 8v4l3 3M4 4v4h4"/><circle cx="12" cy="12" r="10"/></svg>
+          <span>Historique</span>
+        </button>
+      </nav>
+
+      <!-- ==========================================
+           SECTION DARCY
+           ========================================== -->
+      <section id="section-darcy" class="calculator-section active">
+        <div class="section-header">
+          <div class="section-icon darcy">📐</div>
+          <div class="section-header-text">
+            <h2>Darcy‑Weisbach</h2>
+            <p>Calcul des pertes de charge dans une conduite sous pression</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <form id="darcyForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="darcyQ">Débit Q <span class="unit">(m³/s)</span></label>
+                <input type="number" id="darcyQ" step="any" min="0.0001" placeholder="Ex: 0.05" required />
+              </div>
+              <div class="form-group">
+                <label for="darcyD">Diamètre D <span class="unit">(m)</span></label>
+                <input type="number" id="darcyD" step="any" min="0.0001" placeholder="Ex: 0.15" required />
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="darcyL">Longueur L <span class="unit">(m)</span></label>
+                <input type="number" id="darcyL" step="any" min="0.0001"
+                       placeholder="Ex: 100" required />
+              </div>
+              <div class="form-group">
+                <label for="darcyEpsilon">
+                  Rugosité absolue ε <span class="unit">(mm)</span>
+                </label>
+                <input type="number" id="darcyEpsilon" step="any" min="0.0001"
+                       placeholder="Ex: 0.1" required />
+                <small class="hint">
+                  PVC : 0.0015 mm · Béton : 0.3 mm · Fonte : 0.26 mm · Acier : 0.046 mm
+                </small>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="darcyNu">
+                  Viscosité cinématique ν <span class="unit">(m²/s)</span>
+                </label>
+                <input type="number" id="darcyNu" step="any" min="0.000000001"
+                       value="0.000001004" required />
+                <small class="hint">Eau à 20 °C : 1.004×10⁻⁶ m²/s</small>
+              </div>
+              <div></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-calculate">Calculer</button>
+          </form>
+          <div id="darcyResults" class="results-container"></div>
+          <div id="darcyErrors" class="errors-container"></div>
+          <button class="btn btn-secondary pdf-btn" type="button" style="margin-top:16px; display:block; width:100%; max-width:260px; margin-left:auto; margin-right:auto;">
+            📄 Générer rapport PDF
+          </button>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           SECTION MANNING
+           ========================================== -->
+      <section id="section-manning" class="calculator-section">
+        <div class="section-header">
+          <div class="section-icon manning">🌊</div>
+          <div class="section-header-text">
+            <h2>Manning‑Strickler</h2>
+            <p>Calcul de la hauteur normale dans une conduite circulaire</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <form id="manningForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="manningQ">Débit Q <span class="unit">(m³/s)</span></label>
+                <input type="number" id="manningQ" step="any" min="0.0001" placeholder="Ex: 0.05" required />
+              </div>
+              <div class="form-group">
+                <label for="manningD">Diamètre D <span class="unit">(m)</span></label>
+                <input type="number" id="manningD" step="any" min="0.0001" placeholder="Ex: 0.30" required />
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="manningL">Longueur L <span class="unit">(m)</span></label>
+                <input type="number" id="manningL" step="any" min="0.0001" placeholder="Ex: 100" required />
+              </div>
+              <div class="form-group">
+                <label for="manningKs">Coeff. de Strickler Ks</label>
+                <input type="number" id="manningKs" step="any" min="0.0001" max="120" placeholder="Ex: 70" required />
+                <small class="hint">Valeurs typiques : 90 (PVC), 70 (béton), 35 (terre)</small>
+              </div>
+            </div>
+            <div class="form-grid" style="grid-template-columns:1fr 1fr;">
+              <div class="form-group">
+                <label for="manningS0">Pente du fond S₀ <span class="unit">(m/m)</span></label>
+                <input type="number" id="manningS0" step="any" min="0.0001" max="0.1" placeholder="Ex: 0.001" required />
+                
+              </div>
+              <div></div> <!-- cellule vide pour garder la grille -->
+            </div>
+            <button type="submit" class="btn btn-primary btn-calculate">Calculer</button>
+          </form>
+          <div id="manningResults" class="results-container"></div>
+          <div id="manningErrors" class="errors-container"></div>
+          <button class="btn btn-secondary pdf-btn" type="button" style="margin-top:16px; display:block; width:100%; max-width:260px; margin-left:auto; margin-right:auto;">
+            📄 Générer rapport PDF
+          </button>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           SECTION BERNOULLI
+           ========================================== -->
+      <section id="section-bernoulli" class="calculator-section">
+        <div class="section-header">
+          <div class="section-icon bernoulli">⚡</div>
+          <div class="section-header-text">
+            <h2>Équation de Bernoulli</h2>
+            <p>Analyse de l'énergie dans un écoulement</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="bernoulli-grid">
+            <div class="bernoulli-point">
+              <h4>Point 1</h4>
+              <div class="form-group">
+                <label for="bernoulliP1">Pression P₁ <span class="unit">(Pa)</span></label>
+                <input type="number" id="bernoulliP1" step="any" min="0" placeholder="Ex: 100000" />
+              </div>
+              <div class="form-group">
+                <label for="bernoulliV1">Vitesse V₁ <span class="unit">(m/s)</span></label>
+                <input type="number" id="bernoulliV1" step="any" min="0" placeholder="Ex: 2" />
+              </div>
+              <div class="form-group">
+                <label for="bernoulliZ1">Altitude Z₁ <span class="unit">(m)</span></label>
+                <input type="number" id="bernoulliZ1" step="any" placeholder="Ex: 10" />
+              </div>
+            </div>
+            <div class="bernoulli-point">
+              <h4>Point 2</h4>
+              <div class="form-group">
+                <label for="bernoulliP2">Pression P₂ <span class="unit">(Pa)</span></label>
+                <input type="number" id="bernoulliP2" step="any" min="0" placeholder="Ex: 80000" />
+              </div>
+              <div class="form-group">
+                <label for="bernoulliV2">Vitesse V₂ <span class="unit">(m/s)</span></label>
+                <input type="number" id="bernoulliV2" step="any" min="0" placeholder="Ex: 3" />
+              </div>
+              <div class="form-group">
+                <label for="bernoulliZ2">Altitude Z₂ <span class="unit">(m)</span></label>
+                <input type="number" id="bernoulliZ2" step="any" placeholder="Ex: 5" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group" style="max-width:300px; margin:0 auto 16px;">
+            <label for="bernoulliRho">Masse volumique ρ <span class="unit">(kg/m³)</span></label>
+            <input type="number" id="bernoulliRho" step="any" min="0" value="1000" />
+          </div>
+
+          <button id="bernoulliBtn" class="btn btn-primary btn-calculate">Analyser l'écoulement</button>
+          <div id="bernoulliResults" class="results-container"></div>
+          <div id="bernoulliErrors" class="errors-container"></div>
+          <button class="btn btn-secondary pdf-btn" type="button" style="margin-top:16px; display:block; width:100%; max-width:260px; margin-left:auto; margin-right:auto;">
+            📄 Générer rapport PDF
+          </button>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           SECTION POMPES
+           ========================================== -->
+      <section id="section-pompes" class="calculator-section">
+        <div class="section-header">
+          <div class="section-icon pompes">⚙️</div>
+          <div class="section-header-text">
+            <h2>Pompes</h2>
+            <p>Calcul des puissances, NPSH et HMT</p>
+          </div>
+        </div>
+
+        <!-- Puissance -->
+        <div class="card">
+          <h4 class="pump-section-title">📊 Puissance</h4>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="pompeQ">Débit Q <span class="unit">(m³/s)</span></label>
+              <input type="number" id="pompeQ" step="any" min="0.0001" placeholder="Ex: 0.05" />
+            </div>
+            <div class="form-group">
+              <label for="pompeH">Hauteur manométrique H <span class="unit">(m)</span></label>
+              <input type="number" id="pompeH" step="any" min="0.0001" placeholder="Ex: 20" />
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="pompeRho">Masse volumique ρ <span class="unit">(kg/m³)</span></label>
+              <input type="number" id="pompeRho" step="any" min="0" value="1000" />
+            </div>
+            <div class="form-group">
+              <label for="pompeRendement">Rendement η <span class="unit">(0-1)</span></label>
+              <input type="number" id="pompeRendement" step="any" min="0.01" max="1" value="0.75" />
+            </div>
+          </div>
+          <button id="pompePowerBtn" class="btn btn-primary btn-calculate">Calculer la puissance</button>
+          <div id="pompePowerResults" class="results-container"></div>
+          <div id="pompePowerErrors" class="errors-container"></div>
+        </div>
+
+        <!-- NPSH -->
+        <div class="card">
+          <h4 class="pump-section-title">💧 NPSH</h4>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="npshPabs">Pression absolue P_abs <span class="unit">(Pa)</span></label>
+              <input type="number" id="npshPabs" step="any" min="0" placeholder="Ex: 101325" />
+            </div>
+            <div class="form-group">
+              <label for="npshPvap">Pression de vapeur P_v <span class="unit">(Pa)</span></label>
+              <input type="number" id="npshPvap" step="any" min="0" placeholder="Ex: 2338" />
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="npshRho">Masse volumique ρ <span class="unit">(kg/m³)</span></label>
+              <input type="number" id="npshRho" step="any" min="0" value="1000" />
+            </div>
+            <div class="form-group">
+              <label for="npshAltitude">Altitude d'aspiration z <span class="unit">(m)</span></label>
+              <input type="number" id="npshAltitude" step="any" value="0" />
+            </div>
+          </div>
+          <button id="npshBtn" class="btn btn-primary btn-calculate">Calculer NPSH</button>
+          <div id="npshResults" class="results-container"></div>
+          <div id="npshErrors" class="errors-container"></div>
+        </div>
+
+        <!-- HMT -->
+        <div class="card">
+          <h4 class="pump-section-title">📏 Hauteur Manométrique Totale</h4>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="hmtZ">Hauteur géométrique <span class="unit">(m)</span></label>
+              <input type="number" id="hmtZ" step="any" min="0" placeholder="Ex: 15" />
+            </div>
+            <div class="form-group">
+              <label for="hmtPertes">Pertes de charge totales <span class="unit">(m)</span></label>
+              <input type="number" id="hmtPertes" step="any" min="0" value="0" />
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="hmtPref">Pression refoulement P_ref <span class="unit">(Pa)</span></label>
+              <input type="number" id="hmtPref" step="any" min="0" value="0" />
+            </div>
+            <div class="form-group">
+              <label for="hmtPasp">Pression aspiration P_asp <span class="unit">(Pa)</span></label>
+              <input type="number" id="hmtPasp" step="any" min="0" value="0" />
+            </div>
+          </div>
+          <div class="form-group" style="max-width:300px; margin:0 auto 16px;">
+            <label for="hmtRho">Masse volumique ρ <span class="unit">(kg/m³)</span></label>
+            <input type="number" id="hmtRho" step="any" min="0" value="1000" />
+          </div>
+          <button id="hmtBtn" class="btn btn-primary btn-calculate">Calculer HMT</button>
+          <div id="hmtResults" class="results-container"></div>
+          <div id="hmtErrors" class="errors-container"></div>
+        </div>
+
+        <!-- Bouton PDF pour les pompes (après tous les cards) -->
+        <div style="text-align:center; margin-top: 16px;">
+          <button class="btn btn-secondary pdf-btn" type="button">
+            📄 Générer rapport PDF
+          </button>
+        </div>
+      </section>
+
+      <!-- ==========================================
+           SECTION HISTORIQUE
+           ========================================== -->
+      <section id="section-historique" class="calculator-section">
+        <div class="section-header">
+          <div class="section-icon historique">📜</div>
+          <div class="section-header-text">
+            <h2>Historique des calculs</h2>
+            <p>Les 10 derniers calculs sauvegardés localement</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div id="historyList"></div>
+          <button id="clearHistoryBtn" class="btn btn-danger btn-block" style="margin-top:20px;">🗑️ Effacer l'historique</button>
+        </div>
+      </section>
+
+    </div> <!-- /app-container -->
+  </div> <!-- /app-page -->
+
+  <!-- ========== MODALE HISTORIQUE ========== -->
+  <div id="historyModal">
+    <div class="modal-box">
+      <button class="modal-close" id="modalCloseBtn">&times;</button>
+      <h3 id="modalTitle">Détails du calcul</h3>
+      <pre id="modalBody" style="white-space:pre-wrap; margin-top:12px; font-family:inherit; font-size:0.9rem;"></pre>
+    </div>
+  </div>
+
+  <!-- ========== TOAST CONTAINER ========== -->
+  <div id="toast-container"></div>
+
+  <!-- ==========================================
+       SCRIPTS
+       ========================================== -->
+  <script type="module" src="js/main.js"></script>
+
+  <!-- Script inline pour landing, modal, toast, bouton retour et cartes modules -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // --- Landing / App ---
+      const landing = document.getElementById('landing-page');
+      const app = document.getElementById('app-page');
+      const enterBtn = document.getElementById('enterAppBtn');
+      const backBtn = document.getElementById('backBtn');
+
+      enterBtn.addEventListener('click', function() {
+        landing.classList.add('hidden');
+        app.classList.add('visible');
+        app.style.display = 'block';
+      });
+
+      backBtn.addEventListener('click', function() {
+        app.classList.remove('visible');
+        app.style.display = 'none';
+        landing.classList.remove('hidden');
+      });
+
+      // --- Cards modules (landing) → navigation directe ---
+      document.querySelectorAll('.card-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var target = this.getAttribute('data-target');
+          landing.classList.add('hidden');
+          app.classList.add('visible');
+          app.style.display = 'block';
+          // Activer le bon onglet
+          document.querySelectorAll('.tab-btn').forEach(function(t) {
+            t.classList.remove('active');
+            if (t.getAttribute('data-section') === target) t.classList.add('active');
+          });
+          // Afficher la bonne section
+          document.querySelectorAll('.calculator-section').forEach(function(s) {
+            s.classList.remove('active');
+          });
+          var section = document.getElementById('section-' + target);
+          if (section) section.classList.add('active');
+        });
+      });
+
+      // --- Modal historique ---
+      const modal = document.getElementById('historyModal');
+      const modalClose = document.getElementById('modalCloseBtn');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalBody = document.getElementById('modalBody');
+
+      window.openHistoryModal = function(title, content) {
+        modalTitle.textContent = title;
+        modalBody.textContent = content;
+        modal.classList.add('open');
+      };
+
+      modalClose.addEventListener('click', function() {
+        modal.classList.remove('open');
+      });
+
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) modal.classList.remove('open');
+      });
+
+      // --- Toast ---
+      window.showToast = function(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = 'toast toast-' + type;
+        const icon = type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️';
+        toast.innerHTML = '<span class="toast-icon">' + icon + '</span><span class="toast-message">' + message + '</span>';
+        container.appendChild(toast);
+        setTimeout(function() {
+          toast.remove();
+        }, 4000);
+      };
+    });
+  </script>
+
+</body>
+</html>
