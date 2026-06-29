@@ -2,7 +2,7 @@
 
 > Outil pédagogique et professionnel de calcul hydraulique destiné aux étudiants, enseignants et ingénieurs francophones.
 
-[![Déployé sur Vercel](https://img.shields.io/badge/Déployé%20sur-Vercel-000000?style=flat&logo=vercel)](https://hydrocalc.vercel.app)
+[![Déployé sur Vercel](https://img.shields.io/badge/...)](https://hydrocalc.vercel.app)
 [![Licence MIT](https://img.shields.io/badge/Licence-MIT-blue.svg)](LICENSE)
 ![Version](https://img.shields.io/badge/Version-1.1-1e3a8a)
 ![Langage](https://img.shields.io/badge/Stack-HTML%20%2F%20CSS%20%2F%20JS-orange)
